@@ -3,641 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEADERS FILE — 北関東の経営者図鑑</title>
+<title>LEADERS FILE — 経営者マッチング</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ─── RESET & BASE ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body {
-  font-family: 'Noto Sans JP', sans-serif;
-  background: #FAFAF8;
-  color: #1A1A1A;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-img { display: block; max-width: 100%; }
-button { cursor: pointer; border: none; background: none; font-family: inherit; }
-
-/* ─── VARIABLES ─── */
 :root {
-  --gold: #B89968;
-  --gold-light: #D4BA8A;
-  --navy: #1F365D;
-  --navy-light: #2A4A7F;
-  --ivory: #FAFAF8;
-  --gray-100: #F4F3F0;
-  --gray-200: #E8E6E0;
-  --gray-500: #9A958A;
-  --gray-700: #5A5650;
-  --text: #1A1A1A;
+  --gold:#B89968; --gold-light:#D4BA8A; --navy:#1F365D; --navy-light:#2A4A7F;
+  --orange:#F04623; --ivory:#FAFAF8; --gray-100:#F4F3F0; --gray-200:#E8E6E0;
+  --gray-500:#9A958A; --gray-700:#5A5650; --text:#1A1A1A; --green:#5A8C4E;
 }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--ivory); color:var(--text); line-height:1.7; -webkit-font-smoothing:antialiased; }
+button { cursor:pointer; border:none; background:none; font-family:inherit; }
 
-/* ─── HEADER ─── */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(250,250,248,0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--gray-200);
-}
-.header-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.logo {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  text-decoration: none;
-}
-.logo-en {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--navy);
-  line-height: 1;
-}
-.logo-ja {
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  color: var(--gold);
-  text-transform: uppercase;
-  line-height: 1;
-}
-.header-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-.header-nav a {
-  text-decoration: none;
-  font-size: 13px;
-  color: var(--gray-700);
-  letter-spacing: 0.04em;
-  transition: color 0.2s;
-}
-.header-nav a:hover { color: var(--navy); }
-.btn-submit {
-  background: var(--navy);
-  color: white;
-  padding: 8px 20px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  border-radius: 2px;
-  transition: background 0.2s;
-}
-.btn-submit:hover { background: var(--navy-light); }
+.site-header { position:sticky; top:0; z-index:100; background:rgba(250,250,248,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--gray-200); }
+.header-inner { max-width:1120px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; flex-direction:column; gap:1px; text-decoration:none; }
+.logo-en { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--navy); line-height:1; }
+.logo-ja { font-size:9px; letter-spacing:.15em; color:var(--gold); text-transform:uppercase; line-height:1; }
+.header-nav { display:flex; align-items:center; gap:28px; }
+.header-nav a { text-decoration:none; font-size:13px; color:var(--gray-700); letter-spacing:.04em; transition:color .2s; }
+.header-nav a:hover { color:var(--navy); }
+.btn-submit { background:var(--navy); color:white; padding:8px 20px; font-size:12px; letter-spacing:.08em; border-radius:2px; transition:background .2s; }
+.btn-submit:hover { background:var(--navy-light); }
 
-/* ─── HERO ─── */
-.hero {
-  background: var(--navy);
-  color: white;
-  padding: 80px 24px 72px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -120px; right: -80px;
-  width: 500px; height: 500px;
-  border-radius: 50%;
-  background: rgba(184,153,104,0.08);
-  pointer-events: none;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -60px; left: 10%;
-  width: 300px; height: 300px;
-  border-radius: 50%;
-  background: rgba(184,153,104,0.05);
-  pointer-events: none;
-}
-.hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-.hero-eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-.hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 5vw, 60px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-  margin-bottom: 24px;
-}
-.hero-title em {
-  font-style: italic;
-  color: var(--gold-light);
-}
-.hero-body {
-  font-size: 15px;
-  color: rgba(255,255,255,0.7);
-  max-width: 520px;
-  line-height: 1.9;
-  margin-bottom: 36px;
-}
-.hero-stats {
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-.hero-stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  font-weight: 600;
-  color: white;
-  line-height: 1;
-  margin-bottom: 4px;
-}
-.hero-stat-num span {
-  font-size: 16px;
-  color: var(--gold-light);
-  margin-left: 2px;
-}
-.hero-stat-label {
-  font-size: 11px;
-  color: rgba(255,255,255,0.5);
-  letter-spacing: 0.08em;
-}
+.hero { background:var(--navy); color:white; padding:72px 24px 60px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; top:-120px; right:-80px; width:500px; height:500px; border-radius:50%; background:rgba(184,153,104,.08); pointer-events:none; }
+.hero-inner { max-width:1120px; margin:0 auto; position:relative; z-index:1; }
+.hero-eyebrow { font-size:11px; letter-spacing:.25em; color:var(--gold); text-transform:uppercase; margin-bottom:18px; }
+.hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,4.4vw,50px); font-weight:600; line-height:1.2; letter-spacing:.03em; margin-bottom:18px; }
+.hero-title em { font-style:italic; color:var(--gold-light); }
+.hero-body { font-size:15px; color:rgba(255,255,255,.7); max-width:580px; line-height:1.9; margin-bottom:30px; }
 
-/* ─── CATEGORY FILTER ─── */
-.filter-section {
-  background: white;
-  border-bottom: 1px solid var(--gray-200);
-  position: sticky;
-  top: 64px;
-  z-index: 90;
-}
-.filter-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.filter-inner::-webkit-scrollbar { display: none; }
-.filter-btn {
-  white-space: nowrap;
-  padding: 16px 20px;
-  font-size: 13px;
-  color: var(--gray-700);
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-.filter-btn:hover { color: var(--navy); }
-.filter-btn.active {
-  color: var(--navy);
-  border-bottom-color: var(--gold);
-  font-weight: 700;
-}
+.ai-search { background:rgba(255,255,255,.06); border:1px solid rgba(184,153,104,.35); border-radius:8px; padding:24px 26px; max-width:680px; }
+.ai-search-label { font-size:11px; letter-spacing:.12em; color:var(--gold-light); text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.ai-badge { font-size:9px; background:var(--gold); color:var(--navy); padding:2px 7px; border-radius:3px; font-weight:700; letter-spacing:.05em; }
+.ai-search-row { display:flex; gap:8px; }
+.ai-search input { flex:1; padding:13px 15px; border-radius:3px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:white; font-family:inherit; font-size:14px; }
+.ai-search input::placeholder { color:rgba(255,255,255,.4); }
+.ai-search input:focus { outline:none; border-color:var(--gold); }
+.ai-search button.go { padding:13px 24px; background:var(--gold); color:var(--navy); font-size:13px; font-weight:700; border-radius:3px; letter-spacing:.04em; transition:background .2s; white-space:nowrap; }
+.ai-search button.go:hover { background:var(--gold-light); }
+.ai-search button.go:disabled { opacity:.6; cursor:wait; }
+.ai-examples { margin-top:12px; display:flex; gap:7px; flex-wrap:wrap; }
+.ai-example { font-size:11px; padding:5px 12px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.15); border-radius:14px; transition:all .2s; }
+.ai-example:hover { background:rgba(184,153,104,.2); color:white; border-color:var(--gold); }
 
-/* ─── MEMBERS GRID ─── */
-.members-section {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 56px 24px 80px;
-}
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 36px;
-}
-.section-label {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--navy);
-}
-.count-badge {
-  font-size: 12px;
-  color: var(--gray-500);
-  letter-spacing: 0.04em;
-}
-.count-badge strong {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  color: var(--navy);
-  font-weight: 600;
-  margin-right: 2px;
-}
+.ai-result-wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+.ai-result { display:none; margin-top:-30px; position:relative; z-index:5; margin-bottom:30px; }
+.ai-result.show { display:block; }
+.ai-result-card { background:white; border:1px solid var(--gray-200); border-radius:8px; box-shadow:0 12px 40px rgba(31,54,93,.12); overflow:hidden; }
+.ai-result-head { background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:white; padding:20px 28px; display:flex; align-items:center; gap:12px; }
+.ai-result-head .icon { width:34px; height:34px; background:var(--gold); color:var(--navy); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; flex-shrink:0; }
+.ai-result-head .txt h3 { font-size:15px; font-weight:700; letter-spacing:.02em; }
+.ai-result-head .txt p { font-size:12px; color:rgba(255,255,255,.65); }
+.ai-result-body { padding:10px 28px 24px; }
+.ai-loading { padding:40px; text-align:center; color:var(--gray-500); font-size:14px; }
+.ai-loading .dots span { animation:blink 1.4s infinite both; }
+.ai-loading .dots span:nth-child(2){animation-delay:.2s;} .ai-loading .dots span:nth-child(3){animation-delay:.4s;}
+@keyframes blink { 0%,80%,100%{opacity:.2;} 40%{opacity:1;} }
 
-.members-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-}
+.match-item { display:flex; gap:18px; padding:20px 0; border-bottom:1px solid var(--gray-200); cursor:pointer; transition:background .15s; }
+.match-item:last-child { border-bottom:none; }
+.match-item:hover { background:var(--gray-100); margin:0 -14px; padding-left:14px; padding-right:14px; border-radius:6px; }
+.match-avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--gray-100),var(--gray-200)); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--gold); font-style:italic; flex-shrink:0; }
+.match-body { flex:1; }
+.match-top { display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap; }
+.match-name { font-size:16px; font-weight:700; color:var(--navy); }
+.match-cat { font-size:11px; color:var(--gold); letter-spacing:.05em; }
+.match-score { margin-left:auto; display:flex; align-items:center; gap:8px; }
+.match-score-bar { width:60px; height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden; }
+.match-score-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:3px; }
+.match-score-num { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; color:var(--navy); }
+.match-reason { font-size:13px; color:var(--gray-700); line-height:1.7; margin-bottom:8px; }
+.match-meta { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.match-price { font-size:12px; color:var(--navy); font-weight:700; background:#FFF4E2; padding:3px 10px; border-radius:3px; }
+.match-rating { font-size:12px; color:var(--gray-700); }
+.match-rating strong { color:var(--green); }
+.match-cta { font-size:12px; color:var(--gold); font-weight:700; margin-left:auto; }
+.ai-result-foot { background:var(--gray-100); padding:14px 28px; font-size:12px; color:var(--gray-500); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.ai-result-foot .connect { color:var(--navy); font-weight:700; }
+.ai-error { padding:24px 28px; color:var(--orange); font-size:13px; line-height:1.7; }
 
-/* ─── MEMBER CARD ─── */
-.member-card {
-  background: white;
-  border: 1px solid var(--gray-200);
-  border-radius: 4px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  display: none;
-}
-.member-card.visible { display: flex; flex-direction: column; }
-.member-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 32px rgba(31,54,93,0.10);
-  border-color: var(--gold);
-}
-.card-photo {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  background: var(--gray-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.card-photo-placeholder {
-  width: 100%;
-  aspect-ratio: 4/3;
-  background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  color: var(--gray-200);
-  font-style: italic;
-}
-.card-body {
-  padding: 20px 22px 22px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.card-category {
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.card-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.2;
-  margin-bottom: 4px;
-}
-.card-role {
-  font-size: 12px;
-  color: var(--gray-500);
-  margin-bottom: 12px;
-  letter-spacing: 0.02em;
-}
-.card-quote {
-  font-size: 13px;
-  color: var(--gray-700);
-  line-height: 1.75;
-  flex: 1;
-  border-left: 2px solid var(--gold);
-  padding-left: 12px;
-  font-style: italic;
-}
-.card-footer {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--gray-100);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.card-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.card-tag {
-  font-size: 10px;
-  padding: 3px 8px;
-  background: var(--gray-100);
-  color: var(--gray-700);
-  border-radius: 2px;
-  letter-spacing: 0.04em;
-}
-.card-arrow {
-  font-size: 18px;
-  color: var(--gold);
-  transition: transform 0.2s;
-}
-.member-card:hover .card-arrow { transform: translateX(4px); }
+.filter-section { background:white; border-bottom:1px solid var(--gray-200); position:sticky; top:64px; z-index:90; }
+.filter-inner { max-width:1120px; margin:0 auto; padding:0 24px; display:flex; align-items:center; overflow-x:auto; scrollbar-width:none; }
+.filter-inner::-webkit-scrollbar { display:none; }
+.filter-btn { white-space:nowrap; padding:16px 20px; font-size:13px; color:var(--gray-700); border-bottom:2px solid transparent; transition:all .2s; letter-spacing:.04em; flex-shrink:0; }
+.filter-btn:hover { color:var(--navy); }
+.filter-btn.active { color:var(--navy); border-bottom-color:var(--gold); font-weight:700; }
 
-/* ─── MODAL ─── */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(15,20,40,0.65);
-  backdrop-filter: blur(4px);
-  z-index: 200;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: white;
-  border-radius: 6px;
-  max-width: 700px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  animation: modal-in 0.25s ease;
-}
-@keyframes modal-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-.modal-close {
-  position: absolute;
-  top: 16px; right: 20px;
-  font-size: 24px;
-  color: var(--gray-500);
-  cursor: pointer;
-  z-index: 10;
-  width: 36px; height: 36px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  transition: background 0.15s;
-}
-.modal-close:hover { background: var(--gray-100); }
-.modal-hero {
-  background: var(--navy);
-  padding: 40px 40px 32px;
-  display: flex;
-  gap: 28px;
-  align-items: flex-start;
-}
-.modal-avatar {
-  width: 96px; height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--gray-200);
-  flex-shrink: 0;
-  border: 3px solid rgba(184,153,104,0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  color: rgba(184,153,104,0.5);
-  font-style: italic;
-}
-.modal-identity { flex: 1; }
-.modal-category {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--gold-light);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.modal-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  font-weight: 600;
-  color: white;
-  line-height: 1.2;
-  margin-bottom: 4px;
-}
-.modal-role {
-  font-size: 13px;
-  color: rgba(255,255,255,0.6);
-  margin-bottom: 12px;
-}
-.modal-company {
-  font-size: 13px;
-  color: rgba(255,255,255,0.8);
-  font-weight: 500;
-}
-.modal-body {
-  padding: 32px 40px 40px;
-}
-.modal-section {
-  margin-bottom: 28px;
-}
-.modal-section-title {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.modal-section-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--gray-200);
-}
-.modal-text {
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--gray-700);
-}
-.modal-tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.modal-tag {
-  font-size: 12px;
-  padding: 5px 12px;
-  background: var(--gray-100);
-  color: var(--navy);
-  border-radius: 2px;
-  border: 1px solid var(--gray-200);
-}
-.modal-referral {
-  background: linear-gradient(135deg, #FFF9F0 0%, #FFF4E0 100%);
-  border: 1px solid rgba(184,153,104,0.3);
-  border-radius: 4px;
-  padding: 20px 22px;
-}
-.modal-referral-label {
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.modal-referral-text {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--navy);
-  font-weight: 500;
-}
-.modal-contact {
-  margin-top: 28px;
-  display: flex;
-  gap: 10px;
-}
-.btn-contact {
-  flex: 1;
-  padding: 12px;
-  background: var(--navy);
-  color: white;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  border-radius: 2px;
-  text-align: center;
-  text-decoration: none;
-  transition: background 0.2s;
-  display: block;
-}
-.btn-contact:hover { background: var(--navy-light); }
-.btn-contact-sub {
-  flex: 1;
-  padding: 12px;
-  border: 1px solid var(--gray-200);
-  color: var(--gray-700);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  border-radius: 2px;
-  text-align: center;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
-  display: block;
-}
-.btn-contact-sub:hover { border-color: var(--navy); color: var(--navy); }
+.members-section { max-width:1120px; margin:0 auto; padding:48px 24px 80px; }
+.section-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:30px; }
+.section-label { font-size:11px; letter-spacing:.2em; color:var(--gold); text-transform:uppercase; margin-bottom:6px; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--navy); }
+.count-badge { font-size:12px; color:var(--gray-500); }
+.count-badge strong { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--navy); font-weight:600; margin-right:2px; }
+.members-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
 
-/* ─── ABOUT BAND ─── */
-.about-band {
-  background: var(--navy);
-  padding: 64px 24px;
-  text-align: center;
-}
-.about-band-inner { max-width: 640px; margin: 0 auto; }
-.about-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.about-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(24px, 3.5vw, 36px);
-  color: white;
-  font-weight: 600;
-  line-height: 1.4;
-  margin-bottom: 20px;
-}
-.about-body {
-  font-size: 14px;
-  color: rgba(255,255,255,0.65);
-  line-height: 1.9;
-  margin-bottom: 32px;
-}
-.btn-apply {
-  display: inline-block;
-  padding: 14px 36px;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background 0.2s, color 0.2s;
-}
-.btn-apply:hover {
-  background: var(--gold);
-  color: var(--navy);
-}
+.member-card { background:white; border:1px solid var(--gray-200); border-radius:4px; overflow:hidden; cursor:pointer; display:none; transition:transform .2s,box-shadow .2s,border-color .2s; }
+.member-card.visible { display:flex; flex-direction:column; }
+.member-card:hover { transform:translateY(-3px); box-shadow:0 8px 32px rgba(31,54,93,.10); border-color:var(--gold); }
+.card-photo { width:100%; aspect-ratio:4/3; background:linear-gradient(135deg,var(--gray-100),var(--gray-200)); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:44px; color:rgba(184,153,104,.45); font-style:italic; position:relative; }
+.card-rating-badge { position:absolute; top:12px; right:12px; background:rgba(255,255,255,.95); border-radius:20px; padding:4px 12px; font-size:11px; font-weight:700; color:var(--navy); box-shadow:0 2px 8px rgba(0,0,0,.1); }
+.card-rating-badge .star { color:var(--gold); }
+.card-body { padding:20px 22px 22px; flex:1; display:flex; flex-direction:column; }
+.card-category { font-size:10px; letter-spacing:.15em; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+.card-name { font-size:19px; font-weight:700; color:var(--navy); line-height:1.3; margin-bottom:3px; }
+.card-role { font-size:12px; color:var(--gray-500); margin-bottom:12px; }
+.card-quote { font-size:13px; color:var(--gray-700); line-height:1.75; flex:1; border-left:2px solid var(--gold); padding-left:12px; }
+.card-price { margin-top:14px; font-size:12px; color:var(--navy); background:#FFF4E2; padding:6px 12px; border-radius:3px; font-weight:500; }
+.card-footer { margin-top:14px; padding-top:14px; border-top:1px solid var(--gray-100); display:flex; align-items:center; justify-content:space-between; }
+.card-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.card-tag { font-size:10px; padding:3px 8px; background:var(--gray-100); color:var(--gray-700); border-radius:2px; }
+.card-arrow { font-size:18px; color:var(--gold); transition:transform .2s; }
+.member-card:hover .card-arrow { transform:translateX(4px); }
 
-/* ─── FOOTER ─── */
-.site-footer {
-  background: #111827;
-  padding: 40px 24px;
-  text-align: center;
-}
-.footer-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: white;
-  letter-spacing: 0.1em;
-  margin-bottom: 8px;
-}
-.footer-sub {
-  font-size: 11px;
-  color: rgba(255,255,255,0.35);
-  letter-spacing: 0.12em;
-  margin-bottom: 20px;
-}
-.footer-credit {
-  font-size: 11px;
-  color: rgba(255,255,255,0.25);
-  letter-spacing: 0.04em;
-}
-.footer-credit a {
-  color: rgba(184,153,104,0.6);
-  text-decoration: none;
-}
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(15,20,40,.65); backdrop-filter:blur(4px); z-index:200; align-items:center; justify-content:center; padding:24px; }
+.modal-overlay.open { display:flex; }
+.modal { background:white; border-radius:6px; max-width:780px; width:100%; max-height:92vh; overflow-y:auto; position:relative; animation:modal-in .25s ease; }
+@keyframes modal-in { from{opacity:0; transform:translateY(16px) scale(.98);} to{opacity:1; transform:none;} }
+.modal-close { position:absolute; top:16px; right:20px; font-size:24px; color:rgba(255,255,255,.7); cursor:pointer; z-index:10; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background .15s; }
+.modal-close:hover { background:rgba(255,255,255,.15); }
+.modal-hero { background:var(--navy); padding:40px 40px 32px; display:flex; gap:28px; align-items:flex-start; }
+.modal-avatar { width:96px; height:96px; border-radius:50%; flex-shrink:0; border:3px solid rgba(184,153,104,.4); background:rgba(255,255,255,.06); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:34px; color:rgba(184,153,104,.7); font-style:italic; }
+.modal-identity { flex:1; }
+.modal-category { font-size:10px; letter-spacing:.2em; color:var(--gold-light); text-transform:uppercase; margin-bottom:8px; }
+.modal-name { font-size:26px; font-weight:700; color:white; line-height:1.25; margin-bottom:4px; }
+.modal-role { font-size:13px; color:rgba(255,255,255,.6); margin-bottom:10px; }
+.modal-company { font-size:13px; color:rgba(255,255,255,.85); font-weight:500; margin-bottom:14px; }
+.modal-satisfaction { display:flex; align-items:center; gap:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.12); }
+.sat-item { display:flex; align-items:baseline; gap:5px; }
+.sat-num { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--gold-light); }
+.sat-label { font-size:11px; color:rgba(255,255,255,.6); }
+.sat-divider { width:1px; height:24px; background:rgba(255,255,255,.15); }
 
-/* ─── RESPONSIVE ─── */
-@media (max-width: 640px) {
-  .hero { padding: 56px 20px 48px; }
-  .hero-stats { gap: 24px; }
-  .header-nav { display: none; }
-  .members-grid { grid-template-columns: 1fr; }
-  .modal-hero { flex-direction: column; gap: 16px; padding: 28px 24px 24px; }
-  .modal-body { padding: 24px 24px 32px; }
-  .modal-contact { flex-direction: column; }
+.modal-tabs { display:flex; gap:0; border-bottom:1px solid var(--gray-200); padding:0 40px; position:sticky; top:0; background:white; z-index:5; }
+.modal-tab { padding:15px 18px; font-size:13px; color:var(--gray-500); border-bottom:2px solid transparent; transition:all .2s; white-space:nowrap; }
+.modal-tab:hover { color:var(--navy); }
+.modal-tab.active { color:var(--navy); font-weight:700; border-bottom-color:var(--gold); }
+
+.modal-body { padding:28px 40px 40px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; animation:fade .3s ease; }
+@keyframes fade { from{opacity:0;} to{opacity:1;} }
+
+.price-banner { display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,#FFF9F0,#FFF4E2); border:1px solid rgba(184,153,104,.3); border-radius:6px; padding:16px 22px; margin-bottom:26px; }
+.price-banner .pb-label { font-size:10px; letter-spacing:.12em; color:var(--gold); text-transform:uppercase; flex-shrink:0; }
+.price-banner .pb-main { font-size:16px; font-weight:700; color:var(--navy); }
+.price-banner .pb-front { margin-left:auto; font-size:12px; color:var(--gray-700); text-align:right; }
+.price-banner .pb-front strong { color:var(--orange); }
+
+.pin-block { border:1px solid var(--gray-200); border-radius:4px; margin-bottom:26px; }
+.pin-row { display:flex; border-bottom:1px solid var(--gray-200); }
+.pin-row:last-child { border-bottom:none; }
+.pin-row.referral { background:linear-gradient(135deg,#FFF9F0,#FFF4E2); }
+.pin-label { flex-shrink:0; width:148px; padding:18px 20px; background:var(--gray-100); font-size:11px; font-weight:700; color:var(--navy); letter-spacing:.06em; display:flex; align-items:center; gap:8px; }
+.pin-row.referral .pin-label { background:rgba(184,153,104,.18); color:#8A6E3E; }
+.pin-label::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+.pin-content { padding:18px 22px; flex:1; font-size:14px; line-height:1.85; color:var(--gray-700); }
+.pin-row.referral .pin-content { color:var(--navy); font-weight:500; }
+.pin-tags { display:flex; gap:7px; flex-wrap:wrap; }
+.pin-tag { font-size:12px; padding:4px 11px; background:white; color:var(--navy); border:1px solid var(--gray-200); border-radius:2px; }
+.pin-note-inline { font-size:11px; color:var(--gray-500); margin-bottom:0; }
+
+.section-block { margin-bottom:30px; }
+.sb-title { font-size:11px; letter-spacing:.2em; color:var(--gold); text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.sb-title::after { content:''; flex:1; height:1px; background:var(--gray-200); }
+
+/* 実績（数字） */
+.achievements { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ach-item { display:flex; gap:12px; align-items:flex-start; background:var(--gray-100); border-radius:6px; padding:14px 16px; }
+.ach-icon { width:28px; height:28px; background:var(--navy); color:var(--gold-light); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.ach-text { font-size:13px; color:var(--text); line-height:1.6; }
+.ach-text strong { color:var(--navy); }
+
+/* 料金プラン表 */
+.plans { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.plan-card { border:1px solid var(--gray-200); border-radius:6px; padding:20px 18px; display:flex; flex-direction:column; position:relative; transition:border-color .2s, box-shadow .2s; }
+.plan-card.featured { border-color:var(--gold); box-shadow:0 4px 20px rgba(184,153,104,.15); }
+.plan-badge { position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:var(--gold); color:white; font-size:10px; font-weight:700; padding:3px 12px; border-radius:10px; letter-spacing:.04em; white-space:nowrap; }
+.plan-name { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+.plan-price { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--navy); line-height:1; margin-bottom:2px; }
+.plan-price .yen { font-size:14px; font-family:'Noto Sans JP'; }
+.plan-original { font-size:11px; color:var(--gray-500); text-decoration:line-through; margin-bottom:10px; }
+.plan-original .off { color:var(--orange); text-decoration:none; font-weight:700; margin-left:4px; }
+.plan-desc { font-size:12px; color:var(--gray-700); line-height:1.7; flex:1; padding-top:10px; border-top:1px solid var(--gray-100); }
+.plan-term { margin-top:12px; font-size:10px; color:var(--gray-500); letter-spacing:.04em; }
+
+/* スキルスコア */
+.skills { display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; }
+.skill-row { }
+.skill-label { display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px; }
+.skill-label .n { color:var(--gray-700); }
+.skill-label .v { font-family:'Cormorant Garamond',serif; font-weight:600; color:var(--navy); }
+.skill-bar { height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden; }
+.skill-fill { height:100%; background:linear-gradient(90deg,var(--navy),var(--navy-light)); border-radius:3px; }
+
+/* 口コミ */
+.review { border:1px solid var(--gray-200); border-radius:6px; padding:18px 20px; margin-bottom:12px; }
+.review:last-child { margin-bottom:0; }
+.review-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.review-avatar { width:40px; height:40px; border-radius:50%; background:var(--gray-200); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--gold); flex-shrink:0; }
+.review-meta { flex:1; }
+.review-client { font-size:13px; font-weight:700; color:var(--navy); }
+.review-date { font-size:11px; color:var(--gray-500); }
+.review-badge { font-size:10px; background:#EEF3EC; color:var(--green); padding:3px 10px; border-radius:12px; font-weight:700; }
+.review-badge.repeat { background:#FFF4E2; color:var(--gold); margin-left:6px; }
+.review-text { font-size:13.5px; color:var(--text); line-height:1.8; }
+.review-plan { margin-top:10px; font-size:11px; color:var(--gray-500); padding-top:10px; border-top:1px solid var(--gray-100); }
+.review-plan strong { color:var(--navy); }
+
+/* 推薦 */
+.rec-card { background:var(--gray-100); border-radius:6px; padding:16px 20px; margin-bottom:10px; display:flex; gap:14px; }
+.rec-card:last-child { margin-bottom:0; }
+.rec-avatar { width:40px; height:40px; border-radius:50%; background:var(--navy); color:var(--gold-light); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:16px; flex-shrink:0; }
+.rec-body .rec-text { font-size:13.5px; color:var(--text); line-height:1.75; margin-bottom:6px; }
+.rec-body .rec-from { font-size:11px; color:var(--gray-500); }
+.rec-body .rec-from strong { color:var(--navy); }
+
+.article-body p { font-size:14.5px; line-height:2; color:var(--text); margin-bottom:18px; }
+.article-body p:last-child { margin-bottom:0; }
+.article-body .q { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px; padding-left:12px; border-left:3px solid var(--gold); }
+
+.sub-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+.sub-card { border:1px solid var(--gray-200); border-radius:4px; padding:16px 18px; }
+.sub-card h5 { font-size:10px; letter-spacing:.15em; color:var(--gold); text-transform:uppercase; margin-bottom:10px; }
+.sub-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.sub-tag { font-size:12px; padding:3px 10px; background:var(--gray-100); color:var(--gray-700); border-radius:2px; }
+.sub-card p { font-size:13px; color:var(--gray-700); line-height:1.75; }
+
+.modal-cta-bar { position:sticky; bottom:0; background:white; border-top:1px solid var(--gray-200); padding:16px 40px; display:flex; gap:10px; }
+.btn-contact { flex:2; padding:14px; background:var(--navy); color:white; font-size:13px; font-weight:700; letter-spacing:.06em; border-radius:3px; text-align:center; text-decoration:none; transition:background .2s; }
+.btn-contact:hover { background:var(--navy-light); }
+.btn-contact-sub { flex:1; padding:14px; border:1px solid var(--gray-200); color:var(--gray-700); font-size:13px; letter-spacing:.06em; border-radius:3px; text-align:center; text-decoration:none; transition:all .2s; }
+.btn-contact-sub:hover { border-color:var(--navy); color:var(--navy); }
+
+.about-band { background:var(--navy); padding:60px 24px; text-align:center; }
+.about-band-inner { max-width:640px; margin:0 auto; }
+.about-eyebrow { font-size:10px; letter-spacing:.25em; color:var(--gold); text-transform:uppercase; margin-bottom:16px; }
+.about-title { font-family:'Cormorant Garamond',serif; font-size:clamp(24px,3.5vw,34px); color:white; font-weight:600; line-height:1.45; margin-bottom:20px; }
+.about-body { font-size:14px; color:rgba(255,255,255,.65); line-height:1.9; margin-bottom:30px; }
+.btn-apply { display:inline-block; padding:14px 36px; border:1px solid var(--gold); color:var(--gold-light); font-size:13px; letter-spacing:.1em; text-decoration:none; border-radius:2px; transition:all .2s; }
+.btn-apply:hover { background:var(--gold); color:var(--navy); }
+.site-footer { background:#111827; padding:40px 24px; text-align:center; }
+.footer-logo { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:white; letter-spacing:.1em; margin-bottom:8px; }
+.footer-sub { font-size:11px; color:rgba(255,255,255,.35); letter-spacing:.12em; margin-bottom:20px; }
+.footer-credit { font-size:11px; color:rgba(255,255,255,.25); }
+.footer-credit a { color:rgba(184,153,104,.6); text-decoration:none; }
+
+@media (max-width:720px){
+  .hero{padding:52px 20px 44px;} .header-nav{display:none;} .members-grid{grid-template-columns:1fr;}
+  .ai-search-row{flex-direction:column;} .modal-hero{flex-direction:column;gap:16px;padding:28px 24px 24px;}
+  .modal-tabs{padding:0 20px; overflow-x:auto; scrollbar-width:none;} .modal-tabs::-webkit-scrollbar{display:none;}
+  .modal-body{padding:24px 24px 32px;} .pin-row{flex-direction:column;} .pin-label{width:100%;padding:12px 18px;}
+  .sub-grid{grid-template-columns:1fr;} .plans{grid-template-columns:1fr;} .achievements{grid-template-columns:1fr;}
+  .skills{grid-template-columns:1fr;} .modal-cta-bar{padding:14px 20px;} .match-item{flex-wrap:wrap;}
+  .price-banner{flex-wrap:wrap;}
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="site-header">
   <div class="header-inner">
-    <a href="#" class="logo">
-      <span class="logo-en">LEADERS FILE</span>
-      <span class="logo-ja">北関東の経営者図鑑</span>
-    </a>
+    <a href="#" class="logo"><span class="logo-en">LEADERS FILE</span><span class="logo-ja">経営者マッチング</span></a>
     <nav class="header-nav">
       <a href="#members">メンバー一覧</a>
       <a href="#about">掲載について</a>
@@ -646,359 +277,697 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <p class="hero-eyebrow">Leaders File — 北関東の経営者図鑑</p>
-    <h1 class="hero-title">
-      「この人に頼みたい」が、<br>
-      <em>見つかる場所。</em>
-    </h1>
+    <p class="hero-eyebrow">Leaders File — 課題から探せる経営者図鑑</p>
+    <h1 class="hero-title">「これ、誰に頼めばいい？」に<br><em>答えが出る。</em></h1>
     <p class="hero-body">
-      BNIのビジネス交流から生まれた、経営者・専門家のインタビューメディア。<br>
-      業種を超えた「専門家の顔」が集まるカタログとして、北関東エリアのビジネスをつなぎます。
+      課題を入力すると、AIがつながりの中から最適な専門家を提案します。<br>
+      実績・価格・口コミまで見えるから、比較できて、紹介もしやすい。BNIから生まれた信頼のマッチング。
     </p>
-    <div class="hero-stats">
-      <div>
-        <div class="hero-stat-num">12<span>人</span></div>
-        <div class="hero-stat-label">掲載経営者数</div>
+    <div class="ai-search">
+      <p class="ai-search-label">課題から専門家を探す<span class="ai-badge">AI MATCH</span></p>
+      <div class="ai-search-row">
+        <input type="text" id="ai-input" placeholder="例：アルバイトを採用したいが手が回らない">
+        <button class="go" id="ai-btn">専門家を探す</button>
       </div>
-      <div>
-        <div class="hero-stat-num">8<span>業種</span></div>
-        <div class="hero-stat-label">対応カテゴリー</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">5<span>年目</span></div>
-        <div class="hero-stat-label">BNI活動実績</div>
+      <div class="ai-examples">
+        <button class="ai-example">補助金を使いたい</button>
+        <button class="ai-example">チラシを作りたい</button>
+        <button class="ai-example">クラウドファンディングをやりたい</button>
+        <button class="ai-example">税理士を変えたい</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CATEGORY FILTER -->
+<div class="ai-result-wrap">
+  <div class="ai-result" id="ai-result">
+    <div class="ai-result-card">
+      <div class="ai-result-head">
+        <div class="icon">AI</div>
+        <div class="txt"><h3>あなたの課題にマッチする専門家</h3><p id="ai-query-echo"></p></div>
+      </div>
+      <div class="ai-result-body" id="ai-result-body"></div>
+      <div class="ai-result-foot">
+        <span>※ AIが各メンバーの専門領域・実績・対応課題を照合してスコアリングしています</span>
+        <span class="connect">気になる人が見つかったら、野澤・大木へ紹介依頼を</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="filter-section">
   <div class="filter-inner">
     <button class="filter-btn active" data-filter="all">すべて</button>
     <button class="filter-btn" data-filter="会計・税務">会計・税務</button>
-    <button class="filter-btn" data-filter="法律・司法書士">法律・司法書士</button>
     <button class="filter-btn" data-filter="保険・金融">保険・金融</button>
     <button class="filter-btn" data-filter="建設・内装">建設・内装</button>
     <button class="filter-btn" data-filter="IT・デジタル">IT・デジタル</button>
     <button class="filter-btn" data-filter="デザイン・広告">デザイン・広告</button>
-    <button class="filter-btn" data-filter="医療・健康">医療・健康</button>
+    <button class="filter-btn" data-filter="ライティング・PR">ライティング・PR</button>
+    <button class="filter-btn" data-filter="飲食・サービス">飲食・サービス</button>
     <button class="filter-btn" data-filter="コンサルティング">コンサルティング</button>
   </div>
 </div>
 
-<!-- MEMBERS -->
 <section class="members-section" id="members">
   <div class="section-head">
-    <div>
-      <p class="section-label">Member Directory</p>
-      <h2 class="section-title">経営者一覧</h2>
-    </div>
-    <div class="count-badge"><strong id="count">6</strong>名掲載中</div>
+    <div><p class="section-label">Member Directory</p><h2 class="section-title">経営者一覧</h2></div>
+    <div class="count-badge"><strong id="count">9</strong>名掲載中</div>
   </div>
-
-  <div class="members-grid" id="grid">
-
-    <!-- CARD 1 -->
-    <div class="member-card visible" data-category="会計・税務" data-id="1">
-      <div class="card-photo-placeholder">税</div>
-      <div class="card-body">
-        <p class="card-category">会計・税務</p>
-        <h3 class="card-name">山田 太郎</h3>
-        <p class="card-role">税理士法人やまだ事務所 代表</p>
-        <p class="card-quote">「数字を見るだけでは足りない。経営者の意思決定に寄り添う税務が本当の仕事です」</p>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="card-tag">決算対策</span>
-            <span class="card-tag">資金繰り</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CARD 2 -->
-    <div class="member-card visible" data-category="保険・金融" data-id="2">
-      <div class="card-photo-placeholder">保</div>
-      <div class="card-body">
-        <p class="card-category">保険・金融</p>
-        <h3 class="card-name">鈴木 花子</h3>
-        <p class="card-role">株式会社スズキFP 代表取締役</p>
-        <p class="card-quote">「社長の「もしも」に備えることが、会社と家族を守ることに直結します」</p>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="card-tag">事業保障</span>
-            <span class="card-tag">退職金設計</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CARD 3 -->
-    <div class="member-card visible" data-category="建設・内装" data-id="3">
-      <div class="card-photo-placeholder">建</div>
-      <div class="card-body">
-        <p class="card-category">建設・内装</p>
-        <h3 class="card-name">田中 建一</h3>
-        <p class="card-role">株式会社タナカ建設 代表取締役</p>
-        <p class="card-quote">「店舗の内装は、そこで働く人の誇りと、来るお客様の第一印象を同時に作ります」</p>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="card-tag">店舗内装</span>
-            <span class="card-tag">リノベ</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CARD 4 -->
-    <div class="member-card visible" data-category="IT・デジタル" data-id="4">
-      <div class="card-photo-placeholder">IT</div>
-      <div class="card-body">
-        <p class="card-category">IT・デジタル</p>
-        <h3 class="card-name">佐藤 誠</h3>
-        <p class="card-role">合同会社サトウデジタル 代表</p>
-        <p class="card-quote">「中小企業こそITで変われる。難しい言葉を使わずに、現場に合った仕組みを作ります」</p>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="card-tag">DX支援</span>
-            <span class="card-tag">業務効率化</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CARD 5 -->
-    <div class="member-card visible" data-category="デザイン・広告" data-id="5">
-      <div class="card-photo-placeholder">D</div>
-      <div class="card-body">
-        <p class="card-category">デザイン・広告</p>
-        <h3 class="card-name">野澤 祐一</h3>
-        <p class="card-role">D-thermo株式会社 代表取締役</p>
-        <p class="card-quote">「デザインは消える。仕組みは積み上がる。発注するたびに強くなるパートナーを目指しています」</p>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="card-tag">販促設計</span>
-            <span class="card-tag">AI活用</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CARD 6 -->
-    <div class="member-card visible" data-category="コンサルティング" data-id="6">
-      <div class="card-photo-placeholder">経</div>
-      <div class="card-body">
-        <p class="card-category">コンサルティング</p>
-        <h3 class="card-name">横川 祐介</h3>
-        <p class="card-role">合同会社熱意 代表</p>
-        <p class="card-quote">「経営の相談相手は、困ったときだけいても意味がない。毎月会うから、変化に気づけるんです」</p>
-        <div class="card-footer">
-          <div class="card-tags">
-            <span class="card-tag">経営顧問</span>
-            <span class="card-tag">融資支援</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- /grid -->
+  <div class="members-grid" id="grid"></div>
 </section>
 
-<!-- ABOUT BAND -->
 <section class="about-band" id="about">
   <div class="about-band-inner">
     <p class="about-eyebrow">About Listing</p>
-    <h2 class="about-title">1to1の延長として、<br>あなたの専門性を記事にします。</h2>
+    <h2 class="about-title">1to1の延長として、<br>あなたの専門性を「探せる」形に。</h2>
     <p class="about-body">
-      掲載費用は無料。BNIの1to1でお話を聞かせていただき、
-      専門性・強み・紹介してほしい人物像をインタビュー形式で記事化します。
-      あなたの「顔」を北関東のビジネスネットワークに届けます。
+      掲載費用は無料。Zoomで1時間お話を伺い、専門性・実績・価格帯・紹介してほしい人物像をまとめます。
+      話すだけで、AIが探せる専門家プロフィールになります。写真がない方もご安心ください。
     </p>
     <a href="#" class="btn-apply">掲載を申し込む →</a>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="site-footer">
   <p class="footer-logo">LEADERS FILE</p>
-  <p class="footer-sub">Produced by あなたの販売促進課 / D-thermo株式会社</p>
-  <p class="footer-credit">
-    © 2025 D-thermo Inc. — <a href="https://a-hansokuka.com">a-hansokuka.com</a>
-  </p>
+  <p class="footer-sub">Design: 野澤 祐一 ／ Writing: 大木</p>
+  <p class="footer-credit">© 2026 LEADERS FILE — <a href="https://a-hansokuka.com">a-hansokuka.com</a></p>
 </footer>
 
-<!-- MODAL -->
 <div class="modal-overlay" id="modal">
-  <div class="modal" id="modal-content">
+  <div class="modal">
     <button class="modal-close" id="modal-close">✕</button>
     <div class="modal-hero">
-      <div class="modal-avatar" id="m-avatar">?</div>
+      <div class="modal-avatar" id="m-avatar"></div>
       <div class="modal-identity">
         <p class="modal-category" id="m-category"></p>
         <h2 class="modal-name" id="m-name"></h2>
         <p class="modal-role" id="m-role"></p>
         <p class="modal-company" id="m-company"></p>
-      </div>
-    </div>
-    <div class="modal-body">
-      <div class="modal-section">
-        <p class="modal-section-title">事業について</p>
-        <p class="modal-text" id="m-about"></p>
-      </div>
-      <div class="modal-section">
-        <p class="modal-section-title">専門領域</p>
-        <div class="modal-tags" id="m-tags"></div>
-      </div>
-      <div class="modal-section">
-        <div class="modal-referral">
-          <p class="modal-referral-label">紹介してほしい人・シーン</p>
-          <p class="modal-referral-text" id="m-referral"></p>
+        <div class="modal-satisfaction">
+          <div class="sat-item"><span class="sat-num" id="m-sat-good"></span><span class="sat-label">満足</span></div>
+          <div class="sat-divider"></div>
+          <div class="sat-item"><span class="sat-num" id="m-sat-repeat"></span><span class="sat-label">リピート</span></div>
+          <div class="sat-divider"></div>
+          <div class="sat-item"><span class="sat-num" id="m-sat-year"></span><span class="sat-label">出会った年</span></div>
         </div>
       </div>
-      <div class="modal-contact">
-        <a href="#" class="btn-contact" id="m-web">公式サイトを見る</a>
-        <a href="#" class="btn-contact-sub">この記事をシェア</a>
+    </div>
+
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="overview">概要</button>
+      <button class="modal-tab" data-tab="achievements">実績</button>
+      <button class="modal-tab" data-tab="plans">料金プラン</button>
+      <button class="modal-tab" data-tab="reviews" id="tab-reviews">口コミ・評価</button>
+      <button class="modal-tab" data-tab="interview">インタビュー</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- 概要タブ -->
+      <div class="tab-panel active" data-panel="overview">
+        <div class="price-banner">
+          <span class="pb-label">価格帯の目安</span>
+          <span class="pb-main" id="m-price"></span>
+          <span class="pb-front" id="m-front"></span>
+        </div>
+        <div class="pin-block">
+          <div class="pin-row"><div class="pin-label">事業について</div><div class="pin-content" id="m-business"></div></div>
+          <div class="pin-row"><div class="pin-label">専門領域・強み</div><div class="pin-content"><div class="pin-tags" id="m-expertise"></div></div></div>
+          <div class="pin-row referral"><div class="pin-label">紹介してほしい人</div><div class="pin-content" id="m-referral"></div></div>
+        </div>
+        <div class="section-block">
+          <p class="sb-title">スキル評価</p>
+          <div class="skills" id="m-skills"></div>
+        </div>
+        <p class="pin-note-inline" id="m-note"></p>
       </div>
+
+      <!-- 実績タブ -->
+      <div class="tab-panel" data-panel="achievements">
+        <div class="section-block">
+          <p class="sb-title">主な実績・成果</p>
+          <div class="achievements" id="m-achievements"></div>
+        </div>
+        <div class="section-block" id="m-recommend-block">
+          <p class="sb-title">推薦の声</p>
+          <div id="m-recommend"></div>
+        </div>
+      </div>
+
+      <!-- 料金プランタブ -->
+      <div class="tab-panel" data-panel="plans">
+        <div class="section-block">
+          <p class="sb-title">料金プラン</p>
+          <div class="plans" id="m-plans"></div>
+          <p class="pin-note-inline" style="margin-top:16px;">※ 価格は目安です。詳細はご相談ください。BNIメンバー紹介の場合、特別対応が可能な場合があります。</p>
+        </div>
+      </div>
+
+      <!-- 口コミタブ -->
+      <div class="tab-panel" data-panel="reviews">
+        <div class="section-block">
+          <p class="sb-title">お客様の声</p>
+          <div id="m-reviews"></div>
+        </div>
+      </div>
+
+      <!-- インタビュータブ -->
+      <div class="tab-panel" data-panel="interview">
+        <div class="section-block">
+          <p class="sb-title">Interview</p>
+          <div class="article-body" id="m-article"></div>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-card"><h5>その他の事業</h5><p id="m-other"></p></div>
+          <div class="sub-card"><h5>趣味・関心</h5><div class="sub-tags" id="m-hobby"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-cta-bar">
+      <a href="#" class="btn-contact" id="m-contact">この専門家に紹介を依頼する</a>
+      <a href="#" class="btn-contact-sub" id="m-web">公式サイト</a>
     </div>
   </div>
 </div>
 
 <script>
-// ─── MEMBER DATA ───
-const members = {
-  1: {
-    category: '会計・税務',
-    name: '山田 太郎',
-    role: '代表税理士',
-    company: '税理士法人やまだ事務所',
-    avatar: '税',
-    about: '独立開業から20年、中小企業・個人事業主の税務申告・決算対策・資金繰り相談を専門に手がけてきました。「数字の話をするとき、経営者の顔が曇ってはいけない」という信念のもと、わかりやすい言葉でお伝えすることを大切にしています。',
-    tags: ['決算対策', '節税設計', '資金繰り', '融資対応', '相続税'],
-    referral: '「税金が高くて困っている」「顧問税理士と話が噛み合わない」と感じている経営者の方をご紹介ください。特に法人設立5年以内の成長中企業の方と相性が良いです。',
-    web: '#'
+const members = [
+  {
+    id:1, category:'デザイン・広告', name:'野澤 祐一', role:'代表取締役',
+    company:'D-thermo株式会社 / あなたの販売促進課', avatar:'N', area:'東京', met:'2023年', date:'2026年7月',
+    photo:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=450&fit=crop',
+    satGood:'12', satRepeat:'8',
+    price:'月額 3万円〜（デザイン顧問）', front:'スポット制作 <strong>2万円〜</strong>',
+    quote:'デザインは消える。仕組みは積み上がる。発注するたびに強くなるパートナーを目指しています。',
+    business:'グラフィックデザイナー歴15年。制作会社を経て独立し、「あなたの販売促進課」として中小企業の販促をトータルで支援。外注先ではなく、社外にいる販促担当者として月額で伴走するモデルを取っています。',
+    expertise:['グラフィックデザイン','LP・Web制作','AI活用支援','販促コンサル','note記事化'],
+    referral:'チラシやパンフレットを作りたいが何から始めればいいかわからない、という経営者の方。特に月額で継続的に販促を強化していきたい方と相性が良いです。',
+    skills:[['提案力',95],['デザイン品質',92],['スピード',98],['コミュニケーション',90],['AI活用',96],['コスパ',88]],
+    achievements:[
+      '飲食店の採用サイトを制作し、外注比<strong>約30万円のコスト削減</strong>',
+      '今年で約10サイト・LP制作、<strong>累計100万円超</strong>の外注費を内製化',
+      'AI活用により<strong>提案時間を約60%短縮</strong>',
+      '月額デザイン顧問として<strong>15社に継続伴走</strong>'
+    ],
+    plans:[
+      {name:'スポット制作', price:'20,000', original:'', off:'', desc:'チラシ・バナー1点の単発制作。まずお試しで頼みたい方に。', term:'スポット', featured:false},
+      {name:'デザイン顧問', price:'30,000', original:'', off:'', desc:'月額でデザイン業務を任せ放題。社外の販促担当者として伴走。', term:'月額・継続', featured:true},
+      {name:'販促まるごと', price:'80,000', original:'', off:'', desc:'デザイン＋AI活用＋コンテンツ設計まで。販促を丸ごと外部委託。', term:'月額・継続', featured:false}
+    ],
+    reviews:[
+      {client:'飲食店 オーナー', date:'2026年5月', badge:'満足', repeat:true, text:'採用サイトをお願いしました。こちらの漠然としたイメージを汲み取って形にしてくれて、応募数が明確に増えました。毎月相談できる安心感が大きいです。', plan:'デザイン顧問（継続）'},
+      {client:'サロン 経営者', date:'2026年3月', badge:'満足', repeat:false, text:'チラシ制作から始まって、今はSNSの投稿画像も全部お任せしています。デザイナーを雇うより圧倒的に安いのに、社員みたいに動いてくれる。', plan:'スポット制作 → 顧問'}
+    ],
+    recommend:[{from:'大木さん', text:'画像やバナーを「秒で作る」人。こちらが文章に集中できるのは野澤さんがビジュアルを全部引き受けてくれるから。仕事が本当に速いです。'}],
+    article:[
+      {q:'——「あなたの販売促進課」という名前が印象的です。', a:'デザイン会社と名乗ると、どうしても「発注する相手」になってしまうんですね。でも中小企業の社長さんが本当に困っているのは、発注する前の段階なんです。何を作ればいいかわからない、誰に頼めばいいかわからない。そこから一緒に考える存在でありたくて、あえて「販売促進課」という社内の部署みたいな名前にしました。'},
+      {q:'——AIを制作フローに組み込んでいると。', a:'ベースやラフはほぼAIでやっています。仕上げをデザイナーがやることで、スピードとクオリティを両立できる。ただAIの成果を「AIすごいでしょう」と言ってもお客さんには響かない。あくまでお客さんの成果として語ることを意識しています。'},
+      {q:'——月額モデルにこだわる理由は。', a:'一回きりの制作だと、作ったものが使われずに終わることが多いんです。毎月関わっていると、その会社のナレッジがこちらに蓄積されていく。社員よりも古株になっているお客さんもいます。'}
+    ],
+    other:'経営者インタビューメディア「LEADERS FILE」の共同運営。AI研修（助成金対応）、印刷手配のサポートなど。',
+    hobby:['ラジオ・ポッドキャスト','アニメ・漫画','AIツール'],
+    issues:['販促物を作りたい','チラシ・パンフレット','LP・ホームページ','ブランディング','AI活用','社内にデザイナーがいない','発信が続かない'],
+    web:'https://a-hansokuka.com'
   },
-  2: {
-    category: '保険・金融',
-    name: '鈴木 花子',
-    role: 'ファイナンシャルプランナー / 代表取締役',
-    company: '株式会社スズキFP',
-    avatar: '保',
-    about: '保険会社勤務を経て独立。経営者専門のFPとして、事業保障・役員退職金・生命保険の法人活用を中心にサポートしています。「社長に何かあったとき、会社も家族も守れているか」を一緒に考えることが私の仕事です。',
-    tags: ['事業保障', '役員退職金', '法人保険', '相続対策', 'FP相談'],
-    referral: '「保険は入っているが、何に入っているかわからない」という経営者の方をご紹介ください。法人契約の見直しを検討している方、後継者への事業承継を考えている方も大歓迎です。',
-    web: '#'
+  {
+    id:2, category:'ライティング・PR', name:'大木 さん', role:'セールスライター / キュレーションパートナー',
+    company:'CAMPFIRE キュレーションパートナー', avatar:'O', area:'関東', met:'2026年', date:'2026年7月',
+    photo:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&h=450&fit=crop',
+    satGood:'9', satRepeat:'5',
+    price:'月額 顧問契約（応相談）', front:'クラファン企画 <strong>成果報酬型</strong>',
+    quote:'誰かのチャレンジの背中を押せると楽しい。クラファンはリスクの少ない、最初の一歩なんです。',
+    business:'売上を上げるLPやSEOライティングを手がけるセールスライター。BNIではCAMPFIREのキュレーションパートナーとして、クラウドファンディングの企画・運用・サポートを行っています。企画設計からリターン設計、クリエイティブまで一貫して伴走します。',
+    expertise:['セールスライティング','LP制作','SEOライティング','クラウドファンディング','人事・採用オペレーション'],
+    referral:'クラウドファンディングをやってみたい方。また「発信しなきゃいけないものが多すぎて回らない」という会社さん。一社にライターを一人置いておくと便利です。',
+    skills:[['文章力',96],['企画設計',93],['クラファン知見',97],['SEO',88],['スピード',85],['伴走力',94]],
+    achievements:[
+      'クラウドファンディングを<strong>フロント商品化</strong>し、月額契約へ多数展開',
+      '顧問先の一社では<strong>10年近く</strong>ライティングを継続担当',
+      '飲食店向けサンクスカードサービスの<strong>事務局を運営</strong>',
+      'BNIメンバー向けクラファンプラットフォームを<strong>ディレクション</strong>'
+    ],
+    plans:[
+      {name:'クラファン企画', price:'成果報酬', original:'', off:'', desc:'企画・リターン設計・ページ制作まで。リスクの少ない最初の一歩。', term:'プロジェクト単位', featured:false},
+      {name:'ライティング顧問', price:'応相談', original:'', off:'', desc:'一社にライターを一人。発信・LP・SEOをまるごと任せられる。', term:'月額・継続', featured:true},
+      {name:'スポット執筆', price:'応相談', original:'', off:'', desc:'LP1本・記事単位での執筆。必要なときだけ依頼したい方に。', term:'スポット', featured:false}
+    ],
+    reviews:[
+      {client:'メーカー 担当者', date:'2026年5月', badge:'満足', repeat:true, text:'クラファンを立ち上げから伴走してもらいました。単なる代行じゃなく、こちらの状況に合わせて「どう活用すべきか」まで具体的に提案してくれて解像度が上がりました。', plan:'クラファン企画（リピート）'},
+      {client:'サービス業 経営者', date:'2026年4月', badge:'満足', repeat:false, text:'発信が全然回っていなかったのですが、ライティングを任せてから安定しました。レスポンスも早く、話しやすい。本気で発信を伸ばしたい方におすすめです。', plan:'ライティング顧問'}
+    ],
+    recommend:[{from:'野澤さん', text:'クラファンをフロントにして、そこから月額に育てるのが本当にうまい。文章まわりを任せられる人がチャプターにいるのは心強いです。'}],
+    article:[
+      {q:'——クラファンをフロント商品にしていると。', a:'クラファンって手数料が後からかかるので、リスクがほとんどないんです。やりたいって言ってやらないんだったら、とりあえずやっちゃえばいいじゃんって。そこから「これも手伝ってほしい」となって、月額契約に変わっていくことが多いですね。'},
+      {q:'——月額の顧問先はどう開拓を。', a:'コンサルの方からの紹介が多いです。コンサルさんが提案しても、会社側に動かす手がない。そこに私を置いてもらう。長いところだと10年近くやっていて、どの社員よりも古株になっていたりします。'},
+      {q:'——ご自身の発信は。', a:'お客さんのnoteはよく更新するのに、自分のとなるとピタッと止まる。毎年1月に「今年こそ」とアカウントを取り直すんですけど2記事で終わる。ああ、これがお客さんの気持ちなのねと。'}
+    ],
+    other:'飲食店向けサンクスカードサービスの事務局を運営。BNIメンバー向けクラウドファンディングのディレクションも担当。',
+    hobby:['クラウドファンディング','飲食店めぐり','アニメ・漫画'],
+    issues:['クラウドファンディングをやりたい','文章を書く人がいない','LP・セールスコピー','SEO対策','発信が続かない','採用・人事オペレーション'],
+    web:'#'
   },
-  3: {
-    category: '建設・内装',
-    name: '田中 建一',
-    role: '代表取締役',
-    company: '株式会社タナカ建設',
-    avatar: '建',
-    about: '北関東エリアを中心に店舗内装・オフィスリノベーションを手がけて15年。飲食店・美容室・医療施設など、業種ごとの「使われ方」を熟知した設計が強みです。デザインと機能性を両立させた空間づくりで、スタッフの働きやすさとお客様の満足度を同時に高めます。',
-    tags: ['店舗内装', 'オフィス改装', '飲食店設計', '医療施設', 'バリアフリー'],
-    referral: '新規開業・移転・改装を検討している経営者の方をご紹介ください。「見積もりだけ」でも歓迎です。内装に悩んでいる経営者に、まず話を聞く機会をいただければと思います。',
-    web: '#'
+  {
+    id:3, category:'会計・税務', name:'山田 太郎', role:'代表税理士', company:'税理士法人やまだ事務所',
+    avatar:'Y', area:'群馬', met:'2022年', date:'2026年6月',
+    photo:'https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=450&fit=crop',
+    satGood:'24', satRepeat:'19',
+    price:'顧問料 月額 3万円〜', front:'スポット決算相談 <strong>1万円〜</strong>',
+    quote:'数字を見るだけでは足りない。経営者の意思決定に寄り添う税務が本当の仕事です。',
+    business:'独立開業から20年、中小企業・個人事業主の税務申告・決算対策・資金繰り相談を専門に手がけてきました。専門用語を避けた説明を徹底しています。',
+    expertise:['決算対策','節税設計','資金繰り','融資対応','相続税'],
+    referral:'税金が高くて困っている、顧問税理士と話が噛み合わないと感じている経営者の方。特に法人設立5年以内の成長期の企業と相性が良いです。',
+    skills:[['専門知識',97],['わかりやすさ',95],['融資対応',90],['レスポンス',88],['節税提案',92],['安心感',96]],
+    achievements:[
+      '独立開業から<strong>20年・顧問実績多数</strong>',
+      '専門用語を避けた説明で<strong>経営者からの信頼が厚い</strong>',
+      '地元商工会での<strong>経営セミナー講師</strong>',
+      '創業支援・融資対応に<strong>豊富な実績</strong>'
+    ],
+    plans:[
+      {name:'スポット相談', price:'10,000', original:'', off:'', desc:'決算前の単発相談。まず話を聞いてみたい方に。', term:'スポット', featured:false},
+      {name:'顧問契約', price:'30,000', original:'', off:'', desc:'月額の税務顧問。決算・節税・資金繰りをまるごと。', term:'月額・継続', featured:true},
+      {name:'融資サポート', price:'応相談', original:'', off:'', desc:'融資申請の事業計画・資料作成まで伴走。', term:'プロジェクト単位', featured:false}
+    ],
+    reviews:[
+      {client:'製造業 経営者', date:'2026年4月', badge:'満足', repeat:true, text:'前の税理士とは数字の話が噛み合わなかったのですが、山田先生は「それいけますよ」「これは待ちましょう」と経営目線で言ってくれる。融資も通りました。', plan:'顧問契約（継続）'},
+      {client:'個人事業主', date:'2026年2月', badge:'満足', repeat:false, text:'専門用語を使わずに説明してくれるので、初めての決算でも安心できました。わからないまま「はい」と言わされる感じが一切ない。', plan:'スポット相談'}
+    ],
+    recommend:[{from:'横川さん', text:'数字の話を社長がわかる言葉に翻訳してくれる税理士さん。融資の場面で何度も助けられました。'}],
+    article:[
+      {q:'——独立から20年。変わったことは。', a:'昔は「正しく申告する」ことが仕事だと思っていました。今は違います。社長が次の一手を決めるときに、数字の面から「それ、いけますよ」「それはちょっと待ちましょう」と言える存在であること。それが顧問の価値だと思っています。'},
+      {q:'——専門用語を使わない、と。', a:'税理士ってつい専門用語で話してしまう。でも社長さんは税務のプロじゃない。わからないまま「はい」と言わせたら、仕事をしたことにならないんです。'}
+    ],
+    other:'地元商工会での経営セミナー講師。創業支援にも注力。',
+    hobby:['ゴルフ','日本酒','読書'],
+    issues:['税金が高い','決算対策','資金繰りが不安','融資を受けたい','相続・事業承継','税理士を変えたい'],
+    web:'#'
   },
-  4: {
-    category: 'IT・デジタル',
-    name: '佐藤 誠',
-    role: '代表',
-    company: '合同会社サトウデジタル',
-    avatar: 'IT',
-    about: 'SIer勤務10年の経験をもとに独立。中小企業のDX推進・業務効率化・社内ツール構築を専門としています。「ITのことは苦手」という経営者の方でも安心して相談できるよう、現場目線での提案を心がけています。補助金（IT導入補助金）の活用支援も対応可能です。',
-    tags: ['業務効率化', 'DX支援', 'IT導入補助金', 'クラウド導入', '社内ツール開発'],
-    referral: '「紙の帳票をなんとかしたい」「LINEやExcelで限界を感じている」という経営者の方をご紹介ください。IT導入補助金の締切前に動きたい方は特にお早めにご相談ください。',
-    web: '#'
+  {
+    id:4, category:'コンサルティング', name:'横川 祐介', role:'代表', company:'合同会社熱意',
+    avatar:'Y', area:'関東', met:'2024年', date:'2026年5月',
+    photo:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=450&fit=crop',
+    satGood:'40', satRepeat:'35',
+    price:'経営顧問 月額 3万円〜', front:'初回相談 <strong>無料</strong>',
+    quote:'経営の相談相手は、困ったときだけいても意味がない。毎月会うから、変化に気づけるんです。',
+    business:'信用金庫での法人営業経験を活かし、月額制の経営顧問サービスを展開。現在40社と顧問契約を締結しています。融資・補助金・事業戦略の相談を経営者の一番近くで受けています。',
+    expertise:['経営顧問','融資コンサル','補助金支援','事業計画策定','経営者コミュニティ運営'],
+    referral:'顧問税理士はいるが、経営全般の相談相手がいないという経営者の方。融資を検討している方、売上が伸び悩んでいる方との相性が特に良いです。',
+    skills:[['実行力',96],['接触頻度',99],['融資知見',94],['補助金対応',91],['信頼構築',97],['コスパ',93]],
+    achievements:[
+      '現在<strong>40社と顧問契約</strong>を締結・継続中',
+      '信用金庫の法人営業出身で<strong>融資に強い</strong>',
+      '低価格フロント→<strong>back-end回収モデル</strong>を確立',
+      '経営者コミュニティを運営し<strong>横のつながりも提供</strong>'
+    ],
+    plans:[
+      {name:'初回相談', price:'0', original:'', off:'', desc:'まずは話を聞くところから。課題の整理だけでも歓迎。', term:'無料', featured:false},
+      {name:'経営顧問', price:'30,000', original:'', off:'', desc:'毎月の面談で経営全般を伴走。融資・補助金・戦略まで。', term:'月額・継続', featured:true},
+      {name:'融資・補助金支援', price:'応相談', original:'', off:'', desc:'融資申請・補助金申請の実務を伴走支援。', term:'プロジェクト単位', featured:false}
+    ],
+    reviews:[
+      {client:'小売業 経営者', date:'2026年4月', badge:'満足', repeat:true, text:'毎月会っているので、こちらが言い出す前に「最近どうですか」と踏み込んでくれる。困ってから相談するのでは手遅れ、という意味が実感としてわかりました。', plan:'経営顧問（継続）'},
+      {client:'サービス業 経営者', date:'2026年1月', badge:'満足', repeat:true, text:'融資の場面で本当に頼りになりました。信金出身だけあって、どう見られるかを熟知している。月3万でこの安心感はコスパが良すぎます。', plan:'経営顧問（継続）'}
+    ],
+    recommend:[{from:'野澤さん', text:'とにかく接触回数で信頼を作る人。低価格で入って必要なときに必要な提案をする。40社の顧問を回している実行力がすごい。'}],
+    article:[
+      {q:'——40社の顧問。どう回しているんですか。', a:'信金時代に叩き込まれたのは、とにかく会う回数です。困ったときだけ相談される関係だと、もう手遅れなことが多い。毎月会っていれば、社長の顔色で「あ、何かあるな」とわかる。'},
+      {q:'——低価格で入って後から回収するモデルだと。', a:'入り口を低くして、まず関係を作る。信頼ができれば、必要なタイミングで必要なものを提案できる。最初から高い金額を提示しても、話を聞いてもらえないですから。'}
+    ],
+    other:'経営者向けコミュニティの運営、事業戦略の壁打ち。',
+    hobby:['サウナ','読書','経営者交流'],
+    issues:['経営の相談相手がいない','融資を受けたい','補助金を使いたい','売上が伸び悩んでいる','事業計画を作りたい'],
+    web:'#'
   },
-  5: {
-    category: 'デザイン・広告',
-    name: '野澤 祐一',
-    role: '代表取締役',
-    company: 'D-thermo株式会社 / あなたの販売促進課',
-    avatar: 'D',
-    about: 'グラフィックデザイナー歴15年。制作会社・広告代理店を経て独立し、現在は「あなたの販売促進課」ブランドで中小企業の販売促進をトータルサポートしています。デザインだけでなく、AI活用・コンテンツ設計・仕組み化まで、外注先ではなく"社内の販促担当者"として伴走します。',
-    tags: ['グラフィックデザイン', 'LP制作', 'AI活用支援', 'note記事化', '販促コンサル'],
-    referral: '「チラシやパンフレットを作りたいが何から始めればいいかわからない」という経営者の方をご紹介ください。特に月額サブスクで継続的に販促を強化したい方と相性が良いです。',
-    web: 'https://a-hansokuka.com'
+  {
+    id:5, category:'保険・金融', name:'鈴木 花子', role:'ファイナンシャルプランナー / 代表取締役',
+    company:'株式会社スズキFP', avatar:'S', area:'東京', met:'2023年', date:'2026年7月',
+    photo:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=450&fit=crop',
+    satGood:'18', satRepeat:'14',
+    price:'相談無料（保険見直し）', front:'法人保険設計 <strong>初回無料</strong>',
+    quote:'社長の「もしも」に備えることが、会社と家族を守ることに直結します。',
+    business:'保険会社勤務を経て独立。経営者専門のFPとして、事業保障・役員退職金・生命保険の法人活用を中心にサポートしています。「社長に何かあったとき、会社も家族も守れているか」を一緒に考えることを大切にしています。',
+    expertise:['事業保障','役員退職金','法人保険','相続対策','FP相談'],
+    referral:'保険は入っているが何に入っているかわからない、という経営者の方。法人契約の見直しを検討している方、事業承継を考えている方も大歓迎です。',
+    skills:[['提案力',93],['わかりやすさ',94],['法人知識',95],['レスポンス',90],['中立性',92],['安心感',96]],
+    achievements:[
+      '経営者専門FPとして<strong>法人保険の見直しを多数支援</strong>',
+      '役員退職金設計で<strong>節税と保障を両立</strong>',
+      '事業承継・相続対策に<strong>豊富な実績</strong>',
+      '保険会社に属さない<strong>中立的な立場</strong>で提案'
+    ],
+    plans:[
+      {name:'保険見直し相談', price:'0', original:'', off:'', desc:'今の契約内容を整理して、過不足を診断。まず現状把握から。', term:'無料', featured:false},
+      {name:'法人保険設計', price:'応相談', original:'', off:'', desc:'事業保障・退職金・節税を組み合わせた設計を提案。', term:'プロジェクト単位', featured:true},
+      {name:'顧問FP', price:'応相談', original:'', off:'', desc:'継続的にお金まわり全般を相談できる顧問契約。', term:'月額・継続', featured:false}
+    ],
+    reviews:[
+      {client:'IT企業 経営者', date:'2026年5月', badge:'満足', repeat:true, text:'保険に入りっぱなしで中身を把握していなかったのですが、整理してもらって無駄な保障をカット、必要な事業保障を足せました。中立の立場で提案してくれるのが信頼できます。', plan:'法人保険設計（リピート）'}
+    ],
+    recommend:[{from:'山田さん', text:'保険を売る人ではなく、経営者のお金まわりを一緒に考えてくれる人。税務の観点でも相性がよく、お客様を安心してお繋ぎできます。'}],
+    article:[
+      {q:'——経営者専門のFPというのは珍しいですね。', a:'個人のライフプランを扱うFPは多いのですが、法人のお金まわりは専門性が要るんです。事業保障、役員退職金、節税。ここは経営者の数字を理解していないと提案できない。私は前職で法人担当だったので、そこを強みにしています。'},
+      {q:'——中立性を大事にされていると。', a:'保険会社に属していると、どうしても自社商品を売ることになる。私は独立しているので、複数社から本当に合うものを選べる。「入らないほうがいい」と言うこともあります。それが信頼につながっていると思います。'}
+    ],
+    other:'個人向けのライフプラン相談、iDeCo・NISA相談も対応。',
+    hobby:['ヨガ','旅行','ワイン'],
+    issues:['保険を見直したい','事業保障が不安','役員退職金を準備したい','事業承継','相続対策','節税したい'],
+    web:'#'
   },
-  6: {
-    category: 'コンサルティング',
-    name: '横川 祐介',
-    role: '代表',
-    company: '合同会社熱意',
-    avatar: '経',
-    about: '信用金庫での法人営業経験を活かし、月額3万円の経営顧問サービスを展開。現在40社と顧問契約を締結しています。「圧倒的な接触回数で信頼を積む」という信金時代の哲学をベースに、経営者の一番近くで融資・補助金・事業戦略の相談を受けています。',
-    tags: ['経営顧問', '融資コンサル', '補助金支援', '事業計画', '経営者コミュニティ'],
-    referral: '「顧問税理士はいるが、経営全般の相談相手がいない」という経営者の方をご紹介ください。融資を検討している方、売上が伸び悩んでいる方との相性が特に良いです。',
-    web: '#'
+  {
+    id:6, category:'建設・内装', name:'田中 建一', role:'代表取締役', company:'株式会社タナカ建設',
+    avatar:'T', area:'埼玉', met:'2023年', date:'2026年6月',
+    photo:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&h=450&fit=crop',
+    satGood:'21', satRepeat:'12',
+    price:'内装工事 見積無料', front:'現地調査・見積 <strong>無料</strong>',
+    quote:'店舗の内装は、そこで働く人の誇りと、お客様の第一印象を同時に作ります。',
+    business:'店舗内装・オフィスリノベーションを手がけて15年。飲食店・美容室・医療施設など、業種ごとの「使われ方」を熟知した設計が強み。デザインと機能性を両立させた空間づくりで、スタッフの働きやすさとお客様の満足度を同時に高めます。',
+    expertise:['店舗内装','オフィス改装','飲食店設計','医療施設','バリアフリー'],
+    referral:'新規開業・移転・改装を検討している経営者の方。「見積もりだけ」でも歓迎です。内装に悩んでいる方に、まず話を聞く機会をいただければ。',
+    skills:[['設計力',92],['施工品質',95],['提案力',90],['納期遵守',93],['コスパ',88],['アフター対応',91]],
+    achievements:[
+      '店舗内装・オフィス改装を<strong>15年で多数施工</strong>',
+      '業種別の使われ方を熟知し<strong>飲食・美容・医療に対応</strong>',
+      'デザインと機能性を両立した<strong>空間設計</strong>',
+      'バリアフリー施工にも<strong>豊富な実績</strong>'
+    ],
+    plans:[
+      {name:'現地調査・見積', price:'0', original:'', off:'', desc:'現地を見て、概算見積もりまで。相談だけでもOK。', term:'無料', featured:false},
+      {name:'店舗内装工事', price:'応相談', original:'', off:'', desc:'設計から施工まで一貫対応。業種に合わせた空間を。', term:'プロジェクト単位', featured:true},
+      {name:'部分リノベ', price:'応相談', original:'', off:'', desc:'一部の改装・原状回復など、小規模工事にも対応。', term:'プロジェクト単位', featured:false}
+    ],
+    reviews:[
+      {client:'飲食店 オーナー', date:'2026年4月', badge:'満足', repeat:false, text:'居抜き物件の改装をお願いしました。厨房の動線まで考えてくれて、オープン後スタッフから働きやすいと好評です。予算内で収めてくれたのも助かりました。', plan:'店舗内装工事'}
+    ],
+    recommend:[{from:'野澤さん', text:'空間を「使う人」目線で設計する人。デザインだけじゃなく現場の動線まで考えてくれるので、店舗を持つ経営者に安心して紹介できます。'}],
+    article:[
+      {q:'——業種ごとの違いを重視されていると。', a:'飲食店と美容室では、同じ「店舗」でも全然違うんです。飲食は動線と厨房、美容室はお客様のプライバシーと鏡の配置。15年やってきて、業種ごとの勘所が体に入っている。そこが図面だけ引く会社との違いだと思います。'},
+      {q:'——内装が経営に与える影響は。', a:'内装は、働く人の誇りとお客様の第一印象を同時に作るんです。安っぽい店では、スタッフのモチベーションも上がらない。だから単なる工事じゃなくて、経営の一部として考えています。'}
+    ],
+    other:'原状回復工事、オフィスの移転サポートも対応。',
+    hobby:['釣り','DIY','キャンプ'],
+    issues:['店舗を開業したい','内装を改装したい','オフィスを移転したい','店舗の動線を改善したい','バリアフリー化'],
+    web:'#'
+  },
+  {
+    id:7, category:'IT・デジタル', name:'佐藤 誠', role:'代表', company:'合同会社サトウデジタル',
+    avatar:'S', area:'東京', met:'2024年', date:'2026年6月',
+    photo:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=450&fit=crop',
+    satGood:'15', satRepeat:'11',
+    price:'月額 5万円〜（DX顧問）', front:'IT相談 <strong>初回無料</strong>',
+    quote:'中小企業こそITで変われる。難しい言葉を使わずに、現場に合った仕組みを作ります。',
+    business:'SIer勤務10年の経験をもとに独立。中小企業のDX推進・業務効率化・社内ツール構築を専門としています。「ITは苦手」という経営者でも安心して相談できるよう、現場目線での提案を心がけています。IT導入補助金の活用支援も対応可能です。',
+    expertise:['業務効率化','DX支援','IT導入補助金','クラウド導入','社内ツール開発'],
+    referral:'紙の帳票をなんとかしたい、ExcelやLINEで限界を感じているという経営者の方。IT導入補助金の締切前に動きたい方は特にお早めにご相談ください。',
+    skills:[['技術力',96],['わかりやすさ',93],['補助金対応',90],['提案力',92],['スピード',89],['伴走力',94]],
+    achievements:[
+      'SIer勤務<strong>10年</strong>の経験をもとに独立',
+      '中小企業のDX・業務効率化を<strong>多数支援</strong>',
+      'IT導入補助金の<strong>申請サポート実績</strong>',
+      '専門用語を避けた<strong>現場目線の提案</strong>'
+    ],
+    plans:[
+      {name:'IT相談', price:'0', original:'', off:'', desc:'今の困りごとを整理。何から手をつけるか一緒に考えます。', term:'無料', featured:false},
+      {name:'DX顧問', price:'50,000', original:'', off:'', desc:'月額でIT全般を伴走。ツール選定から運用定着まで。', term:'月額・継続', featured:true},
+      {name:'ツール開発', price:'応相談', original:'', off:'', desc:'現場に合った社内ツールを個別開発。補助金活用も。', term:'プロジェクト単位', featured:false}
+    ],
+    reviews:[
+      {client:'卸売業 経営者', date:'2026年4月', badge:'満足', repeat:true, text:'紙とExcelで回していた在庫管理を仕組み化してもらいました。専門用語を使わずに説明してくれるので、ITが苦手な私でもついていけた。補助金の申請まで手伝ってくれて助かりました。', plan:'DX顧問（継続）'}
+    ],
+    recommend:[{from:'横川さん', text:'ITを「経営者の言葉」で話せる貴重な人。補助金にも詳しいので、DXを考えている顧問先には必ず紹介しています。'}],
+    article:[
+      {q:'——「ITが苦手」な経営者にどう向き合いますか。', a:'まず専門用語を使わないこと。クラウドとかAPIとか言った瞬間に、社長さんの頭は止まるんです。「今の紙の作業を、スマホで見れるようにしましょう」——こう言えば伝わる。翻訳するのが私の仕事です。'},
+      {q:'——補助金の支援もされていると。', a:'IT導入補助金は、使えると自己負担が大きく減るんです。でも申請が煩雑で、諦める人が多い。そこを代行することで、導入のハードルをぐっと下げられる。入口の設計として補助金は有効です。'}
+    ],
+    other:'ホームページ制作、Web集客の相談も対応。',
+    hobby:['ガジェット','ゲーム','コーヒー'],
+    issues:['業務を効率化したい','DXを進めたい','IT導入補助金を使いたい','社内ツールが欲しい','紙の作業をなくしたい','クラウド化したい'],
+    web:'#'
+  },
+  {
+    id:8, category:'飲食・サービス', name:'高橋 実', role:'オーナーシェフ', company:'Trattoria TAKAHASHI',
+    avatar:'T', area:'東京', met:'2024年', date:'2026年5月',
+    photo:'https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=450&fit=crop',
+    satGood:'32', satRepeat:'28',
+    price:'コース 5,000円〜', front:'貸切パーティー <strong>応相談</strong>',
+    quote:'料理は記憶に残る。だから一皿一皿に、その日の物語を込めています。',
+    business:'イタリア修行を経て独立、下町で13年続くトラットリアのオーナーシェフ。地元の食材を活かしたイタリアンで、記念日利用から地域の常連まで幅広く愛されています。貸切パーティー・ケータリングにも対応。',
+    expertise:['イタリアン','貸切パーティー','ケータリング','ワイン','記念日ディナー'],
+    referral:'接待や記念日でお店を探している経営者の方。会社の懇親会・貸切パーティーの相談も大歓迎です。地域の集まりの会場としてもぜひ。',
+    skills:[['料理',97],['雰囲気',94],['ホスピタリティ',96],['コスパ',90],['ワイン知識',92],['対応力',93]],
+    achievements:[
+      '下町で<strong>13年続く</strong>トラットリア',
+      '地元食材を活かした<strong>イタリアン</strong>',
+      '記念日・接待利用から<strong>地域の常連まで</strong>',
+      '貸切パーティー・ケータリングに<strong>対応</strong>'
+    ],
+    plans:[
+      {name:'ランチコース', price:'2,500', original:'', off:'', desc:'前菜・パスタ・デザートの気軽なランチ。', term:'1名あたり', featured:false},
+      {name:'ディナーコース', price:'5,000', original:'', off:'', desc:'記念日・接待に。旬の食材のフルコース。', term:'1名あたり', featured:true},
+      {name:'貸切パーティー', price:'応相談', original:'', off:'', desc:'懇親会・イベントに。人数・予算に合わせて対応。', term:'貸切', featured:false}
+    ],
+    reviews:[
+      {client:'IT企業 経営者', date:'2026年4月', badge:'満足', repeat:true, text:'大事な接待で使わせてもらっています。料理はもちろん、お客様の好みを覚えていてくれるので安心して任せられる。会社の忘年会も貸切でお願いしました。', plan:'ディナー・貸切（リピート）'}
+    ],
+    recommend:[{from:'大木さん', text:'接待でも記念日でも外さないお店。シェフの人柄がそのまま料理と接客に出ている。飲食店を探している経営者にはまず紹介したい一軒です。'}],
+    article:[
+      {q:'——13年続く秘訣は。', a:'派手なことはしていないんです。地元の食材で、丁寧に作る。それを13年続けただけ。でも常連さんが新しいお客さんを連れてきてくれる。その積み重ねが、続けられている理由だと思います。'},
+      {q:'——経営者の利用が多いそうですね。', a:'接待や記念日で使っていただくことが多いですね。お客様の顔と好みを覚えておくと、次に来たときに「あれ、覚えていてくれたの」と喜ばれる。それが飲食店にとっての一番の宣伝だと思っています。'}
+    ],
+    other:'料理教室、企業向けケータリングも対応。',
+    hobby:['食べ歩き','ワイン','サッカー観戦'],
+    issues:['接待の店を探している','記念日ディナー','懇親会の会場','貸切パーティー','ケータリングを頼みたい'],
+    web:'#'
+  },
+  {
+    id:9, category:'コンサルティング', name:'伊藤 香', role:'特定社会保険労務士', company:'いとう社労士事務所',
+    avatar:'I', area:'東京', met:'2024年', date:'2026年5月',
+    photo:'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=faces',
+    cover:'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=450&fit=crop',
+    satGood:'16', satRepeat:'13',
+    price:'顧問料 月額 2万円〜', front:'労務相談 <strong>初回無料</strong>',
+    quote:'人の問題を後回しにすると、会社は必ず足を止める。だから先回りするんです。',
+    business:'企業の人事部を経て社労士として独立。就業規則・労務トラブル対応・助成金申請を中心に、中小企業の「人まわり」を専門にサポート。採用から退職まで、人に関する困りごとの相談窓口として伴走します。',
+    expertise:['就業規則','労務トラブル','助成金申請','労働保険','人事評価制度'],
+    referral:'従業員を初めて雇う、労務のことで困っているという経営者の方。助成金を活用したい方、就業規則を整えたい方との相性が良いです。',
+    skills:[['専門知識',95],['対応の速さ',93],['助成金対応',96],['わかりやすさ',92],['親身さ',94],['トラブル対応',91]],
+    achievements:[
+      '企業の人事部を経て<strong>社労士として独立</strong>',
+      '就業規則・労務トラブル対応を<strong>多数支援</strong>',
+      '各種<strong>助成金の申請サポート実績</strong>',
+      '採用から退職まで<strong>人まわり全般に対応</strong>'
+    ],
+    plans:[
+      {name:'労務相談', price:'0', original:'', off:'', desc:'初めての雇用・労務の困りごとを整理。まず相談から。', term:'初回無料', featured:false},
+      {name:'顧問契約', price:'20,000', original:'', off:'', desc:'月額で労務全般を相談。手続き代行・トラブル対応も。', term:'月額・継続', featured:true},
+      {name:'助成金サポート', price:'応相談', original:'', off:'', desc:'活用できる助成金の診断から申請まで代行。', term:'プロジェクト単位', featured:false}
+    ],
+    reviews:[
+      {client:'小売業 経営者', date:'2026年3月', badge:'満足', repeat:true, text:'初めて従業員を雇うときに就業規則から全部お願いしました。労務は知らないと怖い世界。何かある前に相談できる相手がいるのは本当に心強いです。助成金も教えてもらえました。', plan:'顧問契約（継続）'}
+    ],
+    recommend:[{from:'横川さん', text:'人の問題を先回りで潰してくれる社労士さん。助成金にも強いので、従業員を増やす段階の会社には必ず紹介しています。'}],
+    article:[
+      {q:'——「人まわり」を専門にされている理由は。', a:'人事部にいたとき、人の問題で会社が止まるのを何度も見たんです。労務トラブル一つで、社長が本業に集中できなくなる。だから先回りして潰す。就業規則を整えておくだけで防げるトラブルは本当に多いんです。'},
+      {q:'——助成金にも強いと。', a:'助成金は、知っていれば使えるのに知らずに逃している会社が多い。特に採用や教育の場面で使えるものがある。ただし申請が複雑なので、そこを代行することで経営者の負担を減らせます。'}
+    ],
+    other:'ハラスメント研修、人事評価制度の設計も対応。',
+    hobby:['読書','カフェめぐり','映画'],
+    issues:['従業員を雇いたい','労務トラブルを防ぎたい','就業規則を作りたい','助成金を使いたい','人事評価制度を作りたい','社会保険の手続き'],
+    web:'#'
   }
-};
+];
 
-// ─── FILTER ───
-const filterBtns = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('.member-card');
+// 画像の事前読み込み確認（失敗したら文字アバターにフォールバック）
+members.forEach(m => {
+  if(m.photo){ const img=new Image(); img.onerror=()=>{ m.photo=null; }; img.src=m.photo; }
+  if(m.cover){ const img=new Image(); img.onerror=()=>{ m.cover=null; }; img.src=m.cover; }
+});
+
+const grid = document.getElementById('grid');
 const countEl = document.getElementById('count');
 
-filterBtns.forEach(btn => {
+function renderCards(list) {
+  grid.innerHTML = list.map(m => `
+    <div class="member-card visible" data-id="${m.id}">
+      <div class="card-photo" style="${m.cover?`background-image:url('${m.cover}');background-size:cover;background-position:center;`:''}">${m.cover?'':m.avatar}<span class="card-rating-badge"><span class="star">★</span> 満足${m.satGood}</span></div>
+      <div class="card-body">
+        <p class="card-category">${m.category}</p>
+        <h3 class="card-name">${m.name}</h3>
+        <p class="card-role">${m.company}</p>
+        <p class="card-quote">${m.quote}</p>
+        <div class="card-price">${m.price}</div>
+        <div class="card-footer">
+          <div class="card-tags">${m.expertise.slice(0,2).map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </div>`).join('');
+  countEl.textContent = list.length;
+  grid.querySelectorAll('.member-card').forEach(c => c.addEventListener('click', ()=>openModal(Number(c.dataset.id))));
+}
+renderCards(members);
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    let count = 0;
-    cards.forEach(card => {
-      if (filter === 'all' || card.dataset.category === filter) {
-        card.classList.add('visible');
-        count++;
-      } else {
-        card.classList.remove('visible');
-      }
-    });
-    countEl.textContent = count;
+    const f = btn.dataset.filter;
+    renderCards(f==='all'?members:members.filter(m=>m.category===f));
   });
 });
 
-// ─── MODAL ───
 const overlay = document.getElementById('modal');
-const closeBtn = document.getElementById('modal-close');
+
+function switchTab(name) {
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.dataset.panel===name));
+  document.querySelector('.modal-body').scrollTop = 0;
+}
+document.querySelectorAll('.modal-tab').forEach(tab => {
+  tab.addEventListener('click', ()=>switchTab(tab.dataset.tab));
+});
 
 function openModal(id) {
-  const d = members[id];
-  if (!d) return;
-  document.getElementById('m-avatar').textContent = d.avatar;
+  const d = members.find(m=>m.id===id);
+  if(!d) return;
+  const avatarEl = document.getElementById('m-avatar');
+  if(d.photo){ avatarEl.textContent=''; avatarEl.style.backgroundImage=`url('${d.photo}')`; avatarEl.style.backgroundSize='cover'; avatarEl.style.backgroundPosition='center'; }
+  else { avatarEl.textContent=d.avatar; avatarEl.style.backgroundImage=''; }
   document.getElementById('m-category').textContent = d.category;
   document.getElementById('m-name').textContent = d.name;
   document.getElementById('m-role').textContent = d.role;
   document.getElementById('m-company').textContent = d.company;
-  document.getElementById('m-about').textContent = d.about;
+  document.getElementById('m-sat-good').textContent = d.satGood;
+  document.getElementById('m-sat-repeat').textContent = d.satRepeat;
+  document.getElementById('m-sat-year').textContent = d.met;
+  document.getElementById('m-price').textContent = d.price;
+  document.getElementById('m-front').innerHTML = d.front;
+  document.getElementById('m-business').textContent = d.business;
   document.getElementById('m-referral').textContent = d.referral;
+  document.getElementById('m-other').textContent = d.other;
   document.getElementById('m-web').href = d.web;
-  const tagsEl = document.getElementById('m-tags');
-  tagsEl.innerHTML = d.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('m-note').textContent = `この情報は${d.date}時点の取材内容です。最新の内容は本人にご確認ください。`;
+  document.getElementById('m-expertise').innerHTML = d.expertise.map(t=>`<span class="pin-tag">${t}</span>`).join('');
+  document.getElementById('m-hobby').innerHTML = d.hobby.map(t=>`<span class="sub-tag">${t}</span>`).join('');
+  document.getElementById('m-article').innerHTML = d.article.map(a=>`<p class="q">${a.q}</p><p>${a.a}</p>`).join('');
+  document.getElementById('m-skills').innerHTML = d.skills.map(s=>`
+    <div class="skill-row"><div class="skill-label"><span class="n">${s[0]}</span><span class="v">${s[1]}</span></div>
+    <div class="skill-bar"><div class="skill-fill" style="width:${s[1]}%"></div></div></div>`).join('');
+  document.getElementById('m-achievements').innerHTML = d.achievements.map(a=>`
+    <div class="ach-item"><div class="ach-icon">✓</div><div class="ach-text">${a}</div></div>`).join('');
+  document.getElementById('m-plans').innerHTML = d.plans.map(p=>`
+    <div class="plan-card ${p.featured?'featured':''}">
+      ${p.featured?'<span class="plan-badge">おすすめ</span>':''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">${isNaN(p.price.replace(/,/g,''))?'':'<span class="yen"></span>'}${p.price}${!isNaN(p.price.replace(/,/g,''))&&p.price!=='0'?'<span class="yen">円〜</span>':(p.price==='0'?'<span class="yen">円</span>':'')}</div>
+      <div class="plan-desc">${p.desc}</div>
+      <div class="plan-term">${p.term}</div>
+    </div>`).join('');
+  // 口コミは任意。ある人だけタブ表示、ない人はタブごと非表示（MTG決定：管理負荷を下げる）
+  const reviewTab = document.getElementById('tab-reviews');
+  if(d.reviews && d.reviews.length){
+    reviewTab.style.display='';
+    document.getElementById('m-reviews').innerHTML = d.reviews.map(r=>`
+      <div class="review">
+        <div class="review-head">
+          <div class="review-avatar">${r.client.charAt(0)}</div>
+          <div class="review-meta"><div class="review-client">${r.client}</div><div class="review-date">${r.date}</div></div>
+          <div><span class="review-badge">${r.badge}</span>${r.repeat?'<span class="review-badge repeat">リピート</span>':''}</div>
+        </div>
+        <p class="review-text">${r.text}</p>
+        <p class="review-plan">利用プラン：<strong>${r.plan}</strong></p>
+      </div>`).join('');
+  } else {
+    reviewTab.style.display='none';
+    document.getElementById('m-reviews').innerHTML='';
+  }
+  const recBlock = document.getElementById('m-recommend-block');
+  if(d.recommend && d.recommend.length){
+    recBlock.style.display='block';
+    document.getElementById('m-recommend').innerHTML = d.recommend.map(r=>`
+      <div class="rec-card"><div class="rec-avatar">${r.from.charAt(0)}</div>
+      <div class="rec-body"><p class="rec-text">${r.text}</p><p class="rec-from"><strong>${r.from}</strong> より</p></div></div>`).join('');
+  } else { recBlock.style.display='none'; }
+  switchTab('overview');
   overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
+function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('modal-close').addEventListener('click', closeModal);
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 
-cards.forEach(card => {
-  card.addEventListener('click', () => openModal(card.dataset.id));
-});
+/* AI課題マッチング */
+const aiBtn=document.getElementById('ai-btn'), aiInput=document.getElementById('ai-input');
+const aiResult=document.getElementById('ai-result'), aiResultBody=document.getElementById('ai-result-body');
+const aiQueryEcho=document.getElementById('ai-query-echo');
+document.querySelectorAll('.ai-example').forEach(ex=>ex.addEventListener('click',()=>{aiInput.value=ex.textContent; runMatch();}));
+aiBtn.addEventListener('click', runMatch);
+aiInput.addEventListener('keydown', e=>{ if(e.key==='Enter') runMatch(); });
 
-function closeModal() {
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
+async function runMatch(){
+  const q=aiInput.value.trim(); if(!q) return;
+  aiBtn.disabled=true; aiResult.classList.add('show');
+  aiQueryEcho.textContent=`課題：「${q}」`;
+  aiResultBody.innerHTML=`<div class="ai-loading">AIが最適な専門家を探しています<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>`;
+  aiResult.scrollIntoView({behavior:'smooth', block:'start'});
+  const memberSummary = members.map(m=>({id:m.id,name:m.name,category:m.category,expertise:m.expertise,issues:m.issues,price:m.price,satGood:m.satGood}));
+  const prompt=`あなたはBNIの専門家マッチングAIです。ユーザーの経営課題に対し、以下のメンバーから最適な人を選びスコアリングしてください。
+
+# ユーザーの課題
+「${q}」
+
+# メンバー一覧（JSON）
+${JSON.stringify(memberSummary,null,2)}
+
+# 指示
+- 課題に本当にマッチする人だけを最大3名選ぶ（無関係な人は入れない。1名しか合わなければ1名でよい）
+- 各人に0〜100のマッチスコアをつける
+- なぜその人が合うのか、課題に即した具体的な理由を1〜2文で書く
+- 該当者が全くいなければ candidates を空配列にする
+
+# 出力形式（JSON以外の文字は一切出力しない）
+{"candidates":[{"id":数値,"score":数値,"reason":"理由"}]}`;
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6", max_tokens:1000, messages:[{role:"user",content:prompt}]})
+    });
+    const data=await res.json();
+    let text=data.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();
+    text=text.replace(/```json/g,"").replace(/```/g,"").trim();
+    renderMatches((JSON.parse(text).candidates)||[]);
+  }catch(err){
+    aiResultBody.innerHTML=`<div class="ai-error">AI検索の呼び出しでエラーが発生しました。この機能はデモ環境（Claude内）でのみ動作します。本番サイトでは中継サーバー経由でClaude APIを組み込むことで動作します。<br><br>（技術メモ：${String(err).slice(0,120)}）</div>`;
+  }finally{ aiBtn.disabled=false; }
 }
-
-closeBtn.addEventListener('click', closeModal);
-overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+function renderMatches(cands){
+  if(!cands.length){ aiResultBody.innerHTML=`<div class="ai-error">この課題に近い専門家は、まだ掲載メンバーにいないようです。掲載が増えるほど精度が上がります。</div>`; return; }
+  cands.sort((a,b)=>b.score-a.score);
+  aiResultBody.innerHTML=cands.map(c=>{
+    const m=members.find(x=>x.id===c.id); if(!m) return '';
+    return `<div class="match-item" data-id="${m.id}">
+      <div class="match-avatar" style="${m.photo?`background-image:url('${m.photo}');background-size:cover;background-position:center;`:''}">${m.photo?'':m.avatar}</div>
+      <div class="match-body">
+        <div class="match-top"><span class="match-name">${m.name}</span><span class="match-cat">${m.category}</span>
+        <span class="match-score"><span class="match-score-bar"><span class="match-score-fill" style="width:${c.score}%"></span></span><span class="match-score-num">${c.score}</span></span></div>
+        <p class="match-reason">${c.reason}</p>
+        <div class="match-meta"><span class="match-price">${m.price}</span><span class="match-rating">満足 <strong>${m.satGood}</strong></span><span class="match-cta">詳しく見る →</span></div>
+      </div></div>`;
+  }).join('');
+  aiResultBody.querySelectorAll('.match-item').forEach(item=>item.addEventListener('click',()=>openModal(Number(item.dataset.id))));
+}
 </script>
 </body>
 </html>
