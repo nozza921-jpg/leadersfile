@@ -455,7 +455,7 @@ button { cursor:pointer; border:none; background:none; font-family:inherit; }
 </div>
 
 <script>
-const members = [
+let members = [
   {
     id:1, category:'デザイン・広告', name:'野澤 祐一', role:'代表取締役',
     company:'D-thermo株式会社 / あなたの販売促進課', avatar:'N', area:'東京', met:'2023年', date:'2026年7月',
@@ -789,10 +789,32 @@ const members = [
 ];
 
 // 画像の事前読み込み確認（失敗したら文字アバターにフォールバック）
-members.forEach(m => {
-  if(m.photo){ const img=new Image(); img.onerror=()=>{ m.photo=null; }; img.src=m.photo; }
-  if(m.cover){ const img=new Image(); img.onerror=()=>{ m.cover=null; }; img.src=m.cover; }
-});
+function preloadImages(){
+  members.forEach(m => {
+    if(m.photo){ const img=new Image(); img.onerror=()=>{ m.photo=null; }; img.src=m.photo; }
+    if(m.cover){ const img=new Image(); img.onerror=()=>{ m.cover=null; }; img.src=m.cover; }
+  });
+}
+preloadImages();
+
+// ▼ スプレッドシート（GAS Web API）から最新データを読み込む
+// 読めたらサンプルを上書きし、読めなければサンプルのまま表示（フォールバック）
+const GAS_API = 'https://script.google.com/macros/s/AKfycbw7dlDq_ZV3DWT6OCXt6jpyALMRht5gvRSXYaE6WBLURFWkqi5PLJb9ggj8IoI6sMBKzw/exec';
+async function loadFromSheet(){
+  try {
+    const res = await fetch(GAS_API);
+    const data = await res.json();
+    if(data && Array.isArray(data.members) && data.members.length){
+      members = data.members;
+      preloadImages();
+      renderCards(members);
+    }
+  } catch(e) {
+    // 読み込み失敗時はサンプルデータのまま（何もしない）
+    console.log('スプレッドシート読み込み待機中／サンプル表示中', e);
+  }
+}
+loadFromSheet();
 
 const grid = document.getElementById('grid');
 const countEl = document.getElementById('count');
